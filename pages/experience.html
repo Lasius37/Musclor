@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/images/icones/favicon.svg" type="image/x-icon">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/exp-style.css">
+    <script src="../js/app.js" type="module"></script>
+    <title>Musclor - expérience</title>
+</head>
+<body>
+    <header>
+        <a id="home" href="../index.html" aria-label="Retour à l'accueil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="icone" viewBox="0 0 16 16">
+                <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L8 2.207l6.646 6.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293z"/>
+                <path d="m8 3.293 6 6V13.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5V9.293z"/>
+            </svg>
+        </a>
+        <h1>Expérience : les besoins des muscles en dioxygène</h1>
+        <div id="help">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="icone" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.496 6.033h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286a.237.237 0 0 0 .241.247m2.325 6.443c.61 0 1.029-.394 1.029-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94 0 .533.425.927 1.01.927z"/>
+            </svg>
+        </div>
+    </header>
+
+    <main>
+        <div class="left">
+            <section id="materiel">
+                <h2>Matériel</h2>
+                <div>
+                    <figure>
+                        <figcaption>Muscle frais</figcaption>
+                        <img id="muscle" data-type="muscle" draggable="true" src="../assets/images/materiel/muscle.png" alt="Des morceaux de muscle frais">
+                    </figure>
+
+                    <figure>
+                        <figcaption>Récipients</figcaption>
+                        <div id="recipient" data-type="recipient" draggable="true">
+                            <img class="arriere" draggable="false" src="../assets/images/materiel/recipient-arriere.png" alt="">
+                            <img class="avant" draggable="false" src="../assets/images/materiel/recipient-avant.png" alt="">
+                        </div>
+                    </figure>
+
+                    <figure>
+                        <figcaption>Couvercles</figcaption>
+                        <img id="couvercle" data-type="couvercle" draggable="true" src="../assets/images/materiel/couvercle.png" alt="Un couvercle percé">
+                    </figure>
+
+                    <figure>
+                        <figcaption>Oxymètres</figcaption>
+                        <div id="oxymetre" data-type="oxymetre" draggable="true">
+                            <img class="arriere" draggable="false" src="../assets/images/materiel/oxymetre-arriere.png" alt="">
+                            <img class="avant" draggable="false" src="../assets/images/materiel/oxymetre-avant.png" alt="">
+                        </div>
+                    </figure>
+                </div>
+            </section>
+
+            <div id="manipulation">
+                <section id="test">
+                    <div class="header">
+                        <h2>Test</h2>
+                        <div class="check" hidden>
+                            <span>Montage<br>correct</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="icone" viewBox="0 0 16 16">
+                                <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                                <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="montage">
+                        <div class="materiel-depose"></div>
+                        <div class="zones-de-depot">
+                            <div class="zone-recipient" data-accepte="recipient" data-libre="true"></div>
+                            <div class="zone-muscle" data-accepte="muscle" data-libre="true" hidden></div>
+                            <div class="zone-couvercle" data-accepte="couvercle" data-libre="true" hidden></div>
+                            <div class="zone-oxymetre" data-accepte="oxymetre" data-libre="true" hidden></div>
+                        </div>
+                        <p id="valeur-test" class="digital" hidden>18.6%</p>
+                    </div>
+                </section>
+
+                <section id="temoin">
+                    <div class="header">
+                        <h2>Témoin</h2>
+                        <div class="check" hidden>
+                            <span>Montage<br>correct</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="icone" viewBox="0 0 16 16">
+                                <path d="M2.5 8a5.5 5.5 0 0 1 8.25-4.764.5.5 0 0 0 .5-.866A6.5 6.5 0 1 0 14.5 8a.5.5 0 0 0-1 0 5.5 5.5 0 1 1-11 0"/>
+                                <path d="M15.354 3.354a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="montage">
+                        <div class="materiel-depose"></div>
+                        <div class="zones-de-depot">
+                            <div class="zone-recipient" data-accepte="recipient" data-libre="true"></div>
+                            <div class="zone-couvercle" data-accepte="couvercle" data-libre="true" hidden></div>
+                            <div class="zone-oxymetre" data-accepte="oxymetre" data-libre="true" hidden></div>
+                        </div>
+                        <p id="valeur-temoin" class="digital" hidden>21.0%</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section id="commandes">
+            <div>
+                <button id="reinitialiser">Recommencer</button>
+                <button id="demarrer" disabled>Démarrer</button>
+            </div>
+
+            <div id="chrono">
+                <img src="../assets/images/materiel/chronomètre.png" alt="">
+                <p id="valeur-chrono" class="digital" hidden>0:00</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

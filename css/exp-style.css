@@ -1,0 +1,289 @@
+@font-face {
+    font-family: "Digital";
+    src: url("../assets/fonts/Digital.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+}
+
+.left {
+    width: 80vw;
+}
+
+#materiel {
+    margin-top: 1vw;
+}
+
+#materiel > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 1vw;
+}
+
+#materiel figure {
+    flex: 0 0 auto;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5vw;
+}
+
+#materiel figure figcaption {
+    max-width: 7vw;
+    text-align: left;
+}
+
+.avant, .arriere {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+[data-type="recipient"] {
+    position: relative;
+    width: calc(695 / var(--proportion) * 1vw);
+    aspect-ratio: 695 / 424;
+    cursor: pointer;
+}
+
+[data-type="recipient"] .arriere {
+    z-index: 101;
+}
+
+[data-type="recipient"] .avant {
+    z-index: 104;
+}
+
+[data-type="muscle"] {
+    width: calc(308 / var(--proportion) * 1vw);
+    aspect-ratio: 308 / 185;
+    position: relative;
+    z-index: 102;
+    cursor: pointer;
+}
+
+[data-type="couvercle"] {
+    width: calc(744 / var(--proportion) * 1vw);
+    aspect-ratio: 744 / 228;
+    position: relative;
+    z-index: 105;
+    cursor: pointer;
+}
+
+[data-type="oxymetre"] {
+    width: calc(400 / var(--proportion) * 1vw);
+    aspect-ratio: 400 / 750;
+    cursor: pointer;
+    position: relative;
+}
+
+[data-type="oxymetre"] .arriere {
+    z-index: 103;
+}
+
+[data-type="oxymetre"] .avant {
+    z-index: 106;
+}
+
+
+#manipulation {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 2vw;
+    height: 90%;
+}
+
+#test, #temoin {
+    flex: 1;
+    min-width: 0;
+}
+
+#test .header, #temoin .header {
+    display: flex;
+    justify-content: space-between;
+    height: 2.5rem;
+    align-items: center;
+}
+
+.montage {
+    background-image: url("../assets/images/materiel/table.png");
+    background-repeat: no-repeat;
+    background-position: top 0 center;
+    background-size: cover;
+    position: relative;
+    aspect-ratio: 1000 / 619;
+}
+
+.materiel-depose {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+}
+
+.zones-de-depot {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+}
+
+.zone-de-depot > [data-accepte] {
+    position: absolute;
+}
+
+.check {
+    color: #00cc00;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.check[hidden] {
+    display: none;
+}
+
+.zone-recipient {
+    width: 100%;
+    height: 68%;
+}
+
+.zone-muscle {
+    width: calc(695 / var(--proportion) * 1vw);
+    aspect-ratio: 695 / 424;
+    position: absolute;
+    top: 30%;
+    left: 35%;
+}
+
+.zone-couvercle {
+    width: calc(744 / var(--proportion) * 1vw);
+    aspect-ratio: 744 / 228;
+    position: absolute;
+    top: 28.5%;
+    left: 34%;
+}
+
+.zone-oxymetre {
+    width: calc(400 / var(--proportion) * 1vw);
+    aspect-ratio: 400 / 750;
+    position: absolute;
+    top: -4%;
+    left: 34%;
+}
+
+[data-active="true"] {
+    z-index: 1000;
+}
+
+.materiel-depose [data-type] {
+    position: absolute;
+}
+
+.materiel-depose [data-type="recipient"] {
+    width: calc(695 / var(--proportion) * 1vw);
+    aspect-ratio: 695 / 424;
+    top: 30%;
+    left: 35%;
+}
+
+.materiel-depose [data-type="muscle"] {
+    top: 44%;
+    left: 48%;
+}
+
+.materiel-depose [data-type="couvercle"] {
+    top: 28.5%;
+    left: 34%;
+}
+
+
+.materiel-depose [data-type="oxymetre"] {
+    top: -4%;
+    left: 34%;
+}
+
+#manipulation .digital {
+    font-family: "Digital", monospace;
+    font-size: 1.5rem;
+    position: absolute;
+    top: 6.5%;
+    left: 35.25%;
+    z-index: 108;
+}
+
+
+
+
+
+
+
+
+
+
+
+#commandes {
+    flex: 1;
+    padding: 3vh 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+#commandes div {
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    background-color: var(--color-light);
+    color: var(--color-dark);
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 0.8vw;
+    border: 0.15vw solid var(--color-light);
+}
+
+button:hover {
+    border-color: var(--color-dark);
+}
+
+button[disabled] {
+    color: #aaa;
+    background-color: #eee;
+    border-color: #eee;
+    cursor: default;
+}
+
+button[disabled]:hover {
+    border-color: #eee;
+}
+
+#chrono {
+    width: fit-content;
+    margin: auto;
+    padding: 0;
+    position: relative;
+}
+
+#chrono img {
+    width: calc(352 / var(--proportion) * 1vw);
+    aspect-ratio: 352 / 370;
+}
+
+#valeur-chrono {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 2.3vw;
+}
+
+#commandes .digital {
+    font-family: "Digital", monospace;
+    font-size: 1.1rem;
+}

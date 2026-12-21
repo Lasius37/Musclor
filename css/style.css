@@ -1,0 +1,68 @@
+:root {
+    --color: #c08080;
+    --color-light: #f0e0e0;
+    --color-dark: #905050;
+    --proportion: 60;
+}
+
+html, body {
+    overflow-y: hidden;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-size: min(2.5vh, 1.25vw);
+    font-family: "Verdana", sans-serif;
+}
+
+.icone {
+    height: 1.5em;
+    width: 1.5em;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    margin: 0;
+    padding: 0.25vw 1vw;
+    background-color: white;
+    box-shadow: 0 0 10px grey;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+header #home, header #help {
+    color: var(--color-dark);
+    border-radius: 0.7vw;
+    text-decoration: none;
+    padding: 1vw;
+}
+
+header #home:hover, header #help:hover {
+    background-color: var(--color-light);
+    cursor: pointer;
+}
+
+h1 {
+    font: bold 1.5rem "Verdana", sans serif;
+    color: var(--color-dark);
+    text-align: center;
+    flex: 1;
+}
+
+main {
+    display: flex;
+    padding: 0 1vw;
+    gap: 1vw;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin: 0.5vw;
+    color: var(--color);
+}
