@@ -34,14 +34,15 @@ export const initialiserChrono = () => {
                 180  // plafonné à 180 (durée max du chrono)
             );
 
+            // Tant que la liste n'est pas terminée et chaque fois que le temps écoulé dépasse le temps à l'indice correspondant
             while (indiceMesure < temps.length - 1 && secondesEcoulees >= temps[indiceMesure + 1]) {
-                indiceMesure++;  //
+                indiceMesure++;  // Augmente l'indice
             }
 
             valeurChrono.textContent = tempsPourAffichage(secondesEcoulees);  // Affiche la valeur formatée
             valeurTest.textContent = `${valeurs[indiceMesure].toFixed(1)}%`  // affiche la version formatée au dixième de la valeur de l'oxymètre test.
 
-            if (tempsEcoule >= 180000) {
+            if (tempsEcoule >= 180000) {  // 180 s
                 clearInterval(intervalle);  // Réinitialise si le chrono est échu
                 intervalle = null;  // idem
             }
