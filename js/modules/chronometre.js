@@ -1,3 +1,6 @@
+import {genererDonneesTest } from "../donnees.js"
+
+
 export const initialiserChrono = () => {
     // Récupère les boutons Démarrer, Réinitialiser et l'élement d'affichage du chrono
     const demarrer = document.getElementById("demarrer");
@@ -13,6 +16,13 @@ export const initialiserChrono = () => {
             return;  // Si l'intervalle n'est pas nul, ne rien faire ; évite que Démarrer s'enclenche plusieurs fois
         }
 
+        const { temps, valeurs } = genererDonneesTest();  // Génère les deux Arrays pour le coupe temps/oxymètre.
+        let indiceMesure = 0;;  // indice dans les deux Array, initialisé à 0
+        const valeurTest = document.getElementById("valeur-test");  // Récupère la zone d'affichage de l'oxymètre test
+        const valeurTemoin = document.getElementById("valeur-temoin");  // Récupère la zone d'affichage de l'oxymètre témoin
+
+        valeurTest.hidden = false;
+        valeurTemoin.hidden = false;  // Affiche la valeur de l'oxymètre témoin
         valeurChrono.hidden = false;  // Afficher la valeur du chrono
         demarrer.disabled = true;  // Rendre le bouton inactif
         depart = performance.now()  // Top départ !
@@ -24,7 +34,12 @@ export const initialiserChrono = () => {
                 180  // plafonné à 180 (durée max du chrono)
             );
 
+            while (indiceMesure < temps.length - 1 && secondesEcoulees >= temps[indiceMesure + 1]) {
+                indiceMesure++;  //
+            }
+
             valeurChrono.textContent = tempsPourAffichage(secondesEcoulees);  // Affiche la valeur formatée
+            valeurTest.textContent = `${valeurs[indiceMesure].toFixed(1)}%`  // affiche la version formatée au dixième de la valeur de l'oxymètre test.
 
             if (tempsEcoule >= 180000) {
                 clearInterval(intervalle);  // Réinitialise si le chrono est échu
