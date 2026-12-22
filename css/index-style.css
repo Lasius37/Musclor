@@ -1,0 +1,55 @@
+h1 {
+    font-size: 3rem;
+    margin: 2rem;
+}
+
+p, a, h2, li {
+    margin: 0 10vw;
+    text-align: justify;
+    line-height: 1.5rem;
+}
+
+p.hypothese {
+    text-align: center;
+    font-weight: bold;
+    margin: 1vw;
+}
+
+h2 {
+    margin-top: 2vw;
+    margin-bottom: 1vw;
+}
+
+sup {
+    font-size: 0.7rem;
+}
+
+li {
+    list-style: inside disc;
+    padding-left: 2vw;
+}
+
+a {
+    display: flex;
+    margin: 2vw auto;
+    align-items: center;
+    gap: 2vw;
+    text-decoration: none;
+    color: var(--color-dark);
+    background-color: var(--color-light);
+    text-align: center;
+    font-weight: bold;
+    width: fit-content;
+    padding: 1vw;
+    border-radius: 0.7vw;
+    border: 2px solid var(--color-light);
+}
+
+a:hover {
+    border-color: var(--color-dark);
+}
+
+a:active {
+    color: var(--color-light);
+    background-color: var(--color-dark);
+}

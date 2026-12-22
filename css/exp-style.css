@@ -85,7 +85,6 @@
     z-index: 106;
 }
 
-
 #manipulation {
     display: flex;
     flex-wrap: nowrap;
@@ -243,6 +242,11 @@ button:hover {
     border-color: var(--color-dark);
 }
 
+button:active {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+}
+
 button[disabled] {
     color: #aaa;
     background-color: #eee;
@@ -252,6 +256,11 @@ button[disabled] {
 
 button[disabled]:hover {
     border-color: #eee;
+}
+
+button[disabled]:active {
+    border-color: #eee;
+    color: #aaa;
 }
 
 #chrono {

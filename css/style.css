@@ -48,6 +48,12 @@ header #home:hover, header #help:hover {
     cursor: pointer;
 }
 
+header #home:active, header #help:active {
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    cursor: pointer;
+}
+
 h1 {
     font-weight: bold;
     font-size: 1.5rem;
@@ -76,7 +82,7 @@ dialog {
     border-radius: 0.7vw;
     border: none;
     padding: 0.25vw;
-    width: 40%;
+    width: 50%;
 }
 
 dialog::backdrop {
