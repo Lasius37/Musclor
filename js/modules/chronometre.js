@@ -2,10 +2,11 @@ import {genererDonneesTest } from "../donnees.js"
 
 
 export const initialiserChrono = () => {
-    // Récupère les boutons Démarrer, Réinitialiser et l'élement d'affichage du chrono
+    // Récupère les boutons Démarrer, Réinitialiser et l'élement d'affichage du chrono, ainsi que la modale de fin
     const demarrer = document.getElementById("demarrer");
     const reinitialiser = document.getElementById("reinitialiser");
     const valeurChrono = document.getElementById("valeur-chrono");
+    const finExperience = document.getElementById("fin-experience");
 
     // Initialise les valeurs du chrono (départ, intervalle de temps écoulé depuis)
     let depart = null;
@@ -45,6 +46,7 @@ export const initialiserChrono = () => {
             if (tempsEcoule >= 180000) {  // 180 s
                 clearInterval(intervalle);  // Réinitialise si le chrono est échu
                 intervalle = null;  // idem
+                finExperience.showModal();  // Affiche la modale de fin
             }
         }, 60);  // Mise à jour toutes les 60 ms
     });
